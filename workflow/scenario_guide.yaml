@@ -1,0 +1,173 @@
+# Scenario Setup Guide — scenario_collector
+#
+# 각 design_condition 값에 대한 카메라 앱 설정 방법을 정의합니다.
+# guided 워크플로우에서 이 파일을 읽어 사용자에게 설정 지침을 표시합니다.
+#
+# 이 파일을 수정해서 앱 UI 변경사항이나 새 기능을 반영할 수 있습니다.
+
+# 모든 시나리오에 공통 적용되는 사전 준비
+pre_conditions:
+  - "갤럭시 카메라 앱 실행"
+  - "하단 모드에서 '동영상' 선택"
+  - "ADB 연결 상태 확인: adb devices"
+
+# 측정 전 대기 지침
+measurement_prep:
+  - "녹화 버튼 탭하여 녹화 시작"
+  - "3~5초 대기 (ISP 파이프라인 안정화)"
+  - "터미널에서 Enter를 누르면 dmesg를 수집합니다"
+
+# 측정 후 정리
+post_conditions:
+  - "녹화 중지"
+  - "필요시 녹화 영상 삭제"
+
+# ── 조건별 앱 설정 방법 ────────────────────────────────────────────────────
+
+conditions:
+  sensor_place:
+    rear:
+      label: "후면 카메라"
+      steps:
+        - "카메라 방향: 후면 (기본값)"
+    front:
+      label: "전면 (셀피) 카메라"
+      steps:
+        - "화면 전환 버튼 탭 → 전면 카메라로 전환"
+    rear_and_front:
+      label: "전후면 동시 (Director's View / PiP)"
+      steps:
+        - "더보기 → 'Director's View' 또는 'PiP 모드' 선택"
+        - "전면+후면이 동시에 표시되는지 확인"
+
+  camera_mode:
+    dual_sync:
+      label: "듀얼 (후면 2카메라 동기)"
+      steps:
+        - "동영상 모드에서 카메라 전환이 자동으로 활성됨"
+        - "화각 잠금 해제 상태인지 확인"
+    triple:
+      label: "트리플 카메라"
+      steps:
+        - "더보기 → '트리플 카메라 녹화' 옵션 선택"
+    dual_async:
+      label: "PiP (전·후면 동시)"
+      steps:
+        - "Director's View 모드 활성화"
+    null:
+      label: "단일 카메라 (기본)"
+      steps:
+        - "특별한 설정 불필요"
+
+  resolution:
+    HD:
+      label: "HD (1280×720)"
+      steps:
+        - "설정(⚙) → 동영상 화질 → HD (720p)"
+    FHD:
+      label: "FHD (1920×1080)"
+      steps:
+        - "설정(⚙) → 동영상 화질 → FHD (1080p)"
+    QHD:
+      label: "QHD (2560×1440)"
+      steps:
+        - "설정(⚙) → 동영상 화질 → QHD (1440p)"
+    UHD:
+      label: "4K UHD (3840×2160)"
+      steps:
+        - "설정(⚙) → 동영상 화질 → UHD (4K)"
+    8K:
+      label: "8K (7680×4320)"
+      steps:
+        - "설정(⚙) → 동영상 화질 → 8K"
+        - "주의: 후면 광각(1x)에서만 지원"
+
+  fps:
+    30:
+      label: "30fps"
+      steps:
+        - "설정(⚙) → 프레임 속도 → 30fps"
+    60:
+      label: "60fps"
+      steps:
+        - "설정(⚙) → 프레임 속도 → 60fps"
+    120:
+      label: "120fps (고속 녹화)"
+      steps:
+        - "설정(⚙) → 프레임 속도 → 120fps"
+        - "주의: FHD 이하에서만 지원"
+    240:
+      label: "240fps (슬로우 모션)"
+      steps:
+        - "더보기 → '슬로우 모션' 선택 → 240fps"
+    480:
+      label: "480fps (슈퍼 슬로우 모션)"
+      steps:
+        - "더보기 → '슈퍼 슬로우 모션'"
+
+  stabilization:
+    false:
+      label: "손떨림 보정 없음"
+      steps:
+        - "설정(⚙) → 손떨림 보정(OIS) → OFF"
+        - "SuperSteady 비활성화 확인"
+    OIS:
+      label: "OIS (광학 손떨림 보정)"
+      steps:
+        - "설정(⚙) → 손떨림 보정(OIS) → ON"
+        - "SuperSteady / VDIS는 OFF 상태여야 함"
+    SuperSteady:
+      label: "SuperSteady"
+      steps:
+        - "녹화 화면 상단 아이콘에서 'SuperSteady' 탭 또는"
+        - "설정(⚙) → SuperSteady → ON"
+        - "활성화 시 상단에 SuperSteady 아이콘 표시 확인"
+    SWVDIS:
+      label: "VDIS (디지털 손떨림 보정)"
+      steps:
+        - "설정(⚙) → 동영상 손떨림 보정 → VDIS 또는 '고급'"
+        - "주의: SuperSteady와 동시 사용 불가"
+
+  is_ssm:
+    true:
+      label: "SSM (Super Slow Motion)"
+      steps:
+        - "더보기 → '슈퍼 슬로우 모션' 선택"
+        - "480fps 모드로 자동 설정됨"
+
+  isp_features:
+    HF:
+      label: "HF (High Fidelity / 고화질)"
+      steps:
+        - "설정(⚙) → '고화질 동영상' 또는 'HF' 토글 ON"
+        - "일부 해상도/fps 조합에서만 활성화 가능"
+
+  hdr:
+    SDR:
+      label: "SDR (Standard Dynamic Range)"
+      steps:
+        - "설정(⚙) → HDR10+ → OFF (기본값)"
+    HDR10:
+      label: "HDR10"
+      steps:
+        - "설정(⚙) → HDR10 → ON"
+    HDR10_PLUS:
+      label: "HDR10+"
+      steps:
+        - "설정(⚙) → HDR10+ → ON"
+        - "UHD 30/60fps에서만 지원"
+
+  codec_mfc:
+    HEVC_ENC:
+      label: "HEVC (H.265) — 기본"
+      steps:
+        - "기본값. 별도 설정 불필요"
+    H264_ENC:
+      label: "H.264"
+      steps:
+        - "설정(⚙) → 동영상 인코딩 형식 → H.264"
+    APV:
+      label: "APV (Advanced Professional Video)"
+      steps:
+        - "설정(⚙) → 동영상 인코딩 형식 → APV (Pro Video)"
+        - "Pro Video 모드에서만 사용 가능"

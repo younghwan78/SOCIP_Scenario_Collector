@@ -1,0 +1,12 @@
+soc_name: s5e9965
+db_fixtures_modified_path: ../db_fixtures_modified
+usecase_id: uc-camera-recording
+usecase_apv_id: uc-camera-recording-apv
+catalog_path: catalog/recording_variants.yaml
+pipeline_base_path: catalog/pipeline_base.yaml
+pipeline_base_apv_path: catalog/pipeline_base_apv.yaml
+dvfs_table_path: mapping/dvfs_table.yaml
+hwmap_bits_path: mapping/hwmap_bits.yaml
+ip_checks_path: mapping/ip_checks.yaml
+scenario_guide_path: workflow/scenario_guide.yaml
+output_dir: output

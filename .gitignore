@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.eggs/
+dist/
+*.whl
+
+# Generated outputs
+output/*.yaml
+output/*.json
+!output/.gitkeep
+
+# Logs / temporary
+*.log
+*.tmp
+*.bak
+logs/
+tmp/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

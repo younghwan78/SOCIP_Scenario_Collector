@@ -1,0 +1,567 @@
+- id: cam-rec-r1-fhd30-sdr
+  severity: light
+  design_conditions:
+    subscenario: FHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD30
+    sensor_place: rear
+    resolution: FHD
+    fps: 30
+    hdr: SDR
+    stabilization: false
+    codec_mfc: HEVC_ENC
+    audio: true
+    dpu_layer_count: 3
+- id: cam-rec-r1-fhd30-ois
+  severity: light
+  design_conditions:
+    subscenario: FHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD30
+    sensor_place: rear
+    resolution: FHD
+    fps: 30
+    hdr: SDR
+    stabilization: OIS
+    dpu_layer_count: 3
+- id: cam-rec-r1-fhd30-vdis
+  severity: light
+  design_conditions:
+    subscenario: FHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD30
+    sensor_place: rear
+    resolution: FHD
+    fps: 30
+    is_scenario: IS_SCENARIO_SWVDIS
+    stabilization: SWVDIS
+    dpu_layer_count: 3
+- id: cam-rec-r1-fhd30-supersteady
+  severity: light
+  design_conditions:
+    subscenario: SUPER_STEADY_FHD_30FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD30_SUPERSTEADY
+    sensor_place: rear
+    resolution: FHD
+    fps: 30
+    stabilization: SuperSteady
+    dpu_layer_count: 3
+- id: cam-rec-r1-fhd30-recursive
+  severity: light
+  design_conditions:
+    subscenario: FHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD30_RECURSIVE
+    sensor_place: rear
+    resolution: FHD
+    fps: 30
+    note: preview→recording 전환 직후 DVFS tick 유예 구간
+    dpu_layer_count: 3
+- id: cam-rec-r1-fhd30-hdr10
+  severity: medium
+  design_conditions:
+    subscenario: HDR10_FHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD30
+    sensor_place: rear
+    resolution: FHD
+    fps: 30
+    hdr: HDR10
+    stabilization: false
+    dpu_layer_count: 3
+- id: cam-rec-r1-fhd30-hdr10-supersteady
+  severity: medium
+  design_conditions:
+    subscenario: SUPER_STEADY_HDR10_FHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD30_SUPERSTEADY
+    sensor_place: rear
+    resolution: FHD
+    fps: 30
+    hdr: HDR10
+    stabilization: SuperSteady
+    dpu_layer_count: 3
+- id: cam-rec-r1-fhd60-sdr
+  severity: medium
+  design_conditions:
+    subscenario: FHD_60FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD60
+    sensor_place: rear
+    resolution: FHD
+    fps: 60
+    hdr: SDR
+    codec_mfc: HEVC_ENC
+    dpu_layer_count: 3
+- id: cam-rec-r1-fhd60-supersteady
+  severity: medium
+  design_conditions:
+    subscenario: FHD_60FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD60_SUPERSTEADY
+    sensor_place: rear
+    resolution: FHD
+    fps: 60
+    stabilization: SuperSteady
+    dpu_layer_count: 3
+- id: cam-rec-r1-fhd60-hdr10
+  severity: medium
+  design_conditions:
+    subscenario: HDR10_FHD_60FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD60
+    sensor_place: rear
+    resolution: FHD
+    fps: 60
+    hdr: HDR10
+    dpu_layer_count: 3
+- id: cam-rec-r1-fhd120
+  severity: heavy
+  design_conditions:
+    subscenario: HIGH_SPEED_FHD_120_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD120
+    sensor_place: rear
+    resolution: FHD
+    fps: 120
+    sensor_mode: high_speed
+    dpu_layer_count: 3
+- id: cam-rec-r1-fhd240
+  severity: critical
+  design_conditions:
+    subscenario: HIGH_SPEED_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD240
+    sensor_place: rear
+    resolution: FHD
+    fps: 240
+    sensor_mode: high_speed
+    dpu_layer_count: 3
+- id: cam-rec-r1-fhd480
+  severity: critical
+  design_conditions:
+    subscenario: HIGH_SPEED_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD480
+    sensor_place: rear
+    resolution: FHD
+    fps: 480
+    extend_mode: EX_DUALFPS_480
+    sensor_mode: high_speed
+    dpu_layer_count: 1
+- id: cam-rec-r1-fhd960-ssm
+  severity: critical
+  design_conditions:
+    subscenario: HIGH_SPEED_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_SSM
+    sensor_place: rear
+    resolution: FHD
+    fps: 960
+    extend_mode: EX_DUALFPS_960
+    is_scenario: IS_SCENARIO_HIGH_SPEED_DUALFPS
+    dpu_layer_count: 1
+- id: cam-rec-r1-qhd30-supersteady
+  severity: light
+  design_conditions:
+    subscenario: SUPER_STEADY_QHD_30FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD30_SUPERSTEADY
+    sensor_place: rear
+    resolution: QHD
+    fps: 30
+    stabilization: SuperSteady
+    dpu_layer_count: 3
+- id: cam-rec-r1-qhd30-hdr10-supersteady
+  severity: medium
+  design_conditions:
+    subscenario: SUPER_STEADY_HDR10_QHD_VIDEO
+    sensor_place: rear
+    resolution: QHD
+    fps: 30
+    hdr: HDR10
+    stabilization: SuperSteady
+    dpu_layer_count: 3
+- id: cam-rec-r1-uhd30-sdr
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD30
+    sensor_place: rear
+    resolution: UHD
+    fps: 30
+    hdr: SDR
+    codec_mfc: HEVC_ENC
+    dpu_layer_count: 3
+- id: cam-rec-r1-uhd30-supersteady
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD30_SUPERSTEADY
+    sensor_place: rear
+    resolution: UHD
+    fps: 30
+    stabilization: SuperSteady
+    dpu_layer_count: 3
+- id: cam-rec-r1-uhd30-vdis
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD30
+    sensor_place: rear
+    resolution: UHD
+    fps: 30
+    is_scenario: IS_SCENARIO_SWVDIS
+    stabilization: SWVDIS
+    dpu_layer_count: 3
+- id: cam-rec-r1-uhd30-recursive
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD30_RECURSIVE
+    sensor_place: rear
+    resolution: UHD
+    fps: 30
+    dpu_layer_count: 3
+- id: cam-rec-r1-uhd30-hdr10
+  severity: heavy
+  design_conditions:
+    subscenario: HDR10_UHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD30
+    sensor_place: rear
+    resolution: UHD
+    fps: 30
+    hdr: HDR10
+    dpu_layer_count: 3
+- id: cam-rec-r1-uhd60-sdr
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_60FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD60
+    sensor_place: rear
+    resolution: UHD
+    fps: 60
+    hdr: SDR
+    dpu_layer_count: 3
+- id: cam-rec-r1-uhd60-supersteady
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_60FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD60_SUPERSTEADY
+    sensor_place: rear
+    resolution: UHD
+    fps: 60
+    stabilization: SuperSteady
+    dpu_layer_count: 3
+- id: cam-rec-r1-uhd60-psm
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_60FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD60_PSM
+    sensor_place: rear
+    resolution: UHD
+    fps: 60
+    power_saving_mode: true
+    dpu_layer_count: 3
+- id: cam-rec-r1-uhd60-hdr10
+  severity: heavy
+  design_conditions:
+    subscenario: HDR10_UHD_60FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD60
+    sensor_place: rear
+    resolution: UHD
+    fps: 60
+    hdr: HDR10
+    dpu_layer_count: 3
+- id: cam-rec-r1-uhd120
+  severity: heavy
+  design_conditions:
+    subscenario: HIGH_SPEED_UHD_120_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD120
+    sensor_place: rear
+    resolution: UHD
+    fps: 120
+    sensor_mode: high_speed
+    dpu_layer_count: 3
+- id: cam-rec-r1-8k24-sdr
+  severity: critical
+  design_conditions:
+    subscenario: 8K_30FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_8K24
+    sensor_place: rear
+    resolution: 8K
+    fps: 24
+    hdr: SDR
+    codec_mfc: HEVC_ENC
+    dpu_layer_count: 2
+- id: cam-rec-r1-8k24-hf
+  severity: critical
+  design_conditions:
+    subscenario: 8K_30FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_8K24_HF
+    sensor_place: rear
+    resolution: 8K
+    fps: 24
+    isp_features: HF
+    dpu_layer_count: 2
+- id: cam-rec-r1-8k24-psm
+  severity: critical
+  design_conditions:
+    subscenario: 8K_30FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_8K24_PSM
+    sensor_place: rear
+    resolution: 8K
+    fps: 24
+    power_saving_mode: true
+    dpu_layer_count: 2
+- id: cam-rec-r1-8k30-sdr
+  severity: critical
+  design_conditions:
+    subscenario: 8K_30FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_8K30
+    sensor_place: rear
+    resolution: 8K
+    fps: 30
+    hdr: SDR
+    dpu_layer_count: 2
+- id: cam-rec-r1-8k30-hf
+  severity: critical
+  design_conditions:
+    subscenario: 8K_30FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_8K30_HF
+    sensor_place: rear
+    resolution: 8K
+    fps: 30
+    isp_features: HF
+    dpu_layer_count: 2
+- id: cam-rec-r1-8k30-psm
+  severity: critical
+  design_conditions:
+    subscenario: 8K_30FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_8K30_PSM
+    sensor_place: rear
+    resolution: 8K
+    fps: 30
+    power_saving_mode: true
+    dpu_layer_count: 2
+- id: cam-rec-rcv-fhd30-sdr
+  severity: light
+  design_conditions:
+    subscenario: RCV_FHD_VIDEO
+    sensor_place: rear_and_front
+    resolution: FHD
+    fps: 30
+    hdr: SDR
+    camera_mode: dual_async
+    dpu_layer_count: 4
+- id: cam-rec-rcv-uhd30-sdr
+  severity: heavy
+  design_conditions:
+    subscenario: RCV_UHD_VIDEO
+    sensor_place: rear_and_front
+    resolution: UHD
+    fps: 30
+    hdr: SDR
+    camera_mode: dual_async
+    dpu_layer_count: 4
+- id: cam-rec-rcv-fhd30-hdr10
+  severity: medium
+  design_conditions:
+    subscenario: HDR10_RCV_FHD_VIDEO
+    sensor_place: rear_and_front
+    resolution: FHD
+    fps: 30
+    hdr: HDR10
+    dpu_layer_count: 4
+- id: cam-rec-rcv-uhd30-hdr10
+  severity: heavy
+  design_conditions:
+    subscenario: HDR10_RCV_UHD_VIDEO
+    sensor_place: rear_and_front
+    resolution: UHD
+    fps: 30
+    hdr: HDR10
+    dpu_layer_count: 4
+- id: cam-rec-rdual-fhd30
+  severity: light
+  design_conditions:
+    subscenario: FHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_DUAL_VIDEO_FHD30
+    camera_mode: dual_sync
+    resolution: FHD
+    fps: 30
+    dpu_layer_count: 3
+- id: cam-rec-rdual-fhd60
+  severity: medium
+  design_conditions:
+    subscenario: FHD_60FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_DUAL_VIDEO_FHD60
+    camera_mode: dual_sync
+    resolution: FHD
+    fps: 60
+    dpu_layer_count: 3
+- id: cam-rec-rdual-uhd30
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_DUAL_VIDEO_UHD30
+    camera_mode: dual_sync
+    resolution: UHD
+    fps: 30
+    dpu_layer_count: 3
+- id: cam-rec-rdual-uhd60
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_60FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_DUAL_VIDEO_UHD60
+    camera_mode: dual_sync
+    resolution: UHD
+    fps: 60
+    dpu_layer_count: 3
+- id: cam-rec-rtriple-fhd30
+  severity: light
+  design_conditions:
+    subscenario: FHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_TRIPLE_VIDEO_FHD30
+    camera_mode: triple
+    resolution: FHD
+    fps: 30
+    dpu_layer_count: 3
+- id: cam-rec-rtriple-fhd60
+  severity: medium
+  design_conditions:
+    subscenario: FHD_60FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_TRIPLE_VIDEO_FHD60
+    camera_mode: triple
+    resolution: FHD
+    fps: 60
+    dpu_layer_count: 3
+- id: cam-rec-rtriple-uhd30
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_TRIPLE_VIDEO_UHD30
+    camera_mode: triple
+    resolution: UHD
+    fps: 30
+    dpu_layer_count: 3
+- id: cam-rec-rtriple-uhd60
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_60FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_TRIPLE_VIDEO_UHD60
+    camera_mode: triple
+    resolution: UHD
+    fps: 60
+    dpu_layer_count: 3
+- id: cam-rec-f1-fhd30
+  severity: light
+  design_conditions:
+    subscenario: FHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_FHD30
+    sensor_place: front
+    resolution: FHD
+    fps: 30
+    dpu_layer_count: 3
+- id: cam-rec-f1-fhd30-recursive
+  severity: light
+  design_conditions:
+    subscenario: FHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_FHD30_RECURSIVE
+    sensor_place: front
+    resolution: FHD
+    fps: 30
+    dpu_layer_count: 3
+- id: cam-rec-f1-fhd60
+  severity: medium
+  design_conditions:
+    subscenario: FHD_60FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_FHD60
+    sensor_place: front
+    resolution: FHD
+    fps: 60
+    dpu_layer_count: 3
+- id: cam-rec-f1-fhd120
+  severity: heavy
+  design_conditions:
+    subscenario: HIGH_SPEED_FHD_120_VIDEO
+    dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_FHD120
+    sensor_place: front
+    resolution: FHD
+    fps: 120
+    dpu_layer_count: 3
+- id: cam-rec-f1-uhd30
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_UHD30
+    sensor_place: front
+    resolution: UHD
+    fps: 30
+    dpu_layer_count: 3
+- id: cam-rec-f1-uhd30-recursive
+  severity: heavy
+  design_conditions:
+    dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_UHD30_RECURSIVE
+    sensor_place: front
+    resolution: UHD
+    fps: 30
+    dpu_layer_count: 3
+- id: cam-rec-f1-uhd60
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_60FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_UHD60
+    sensor_place: front
+    resolution: UHD
+    fps: 60
+    dpu_layer_count: 3
+- id: cam-rec-f1-uhd120
+  severity: heavy
+  design_conditions:
+    subscenario: HIGH_SPEED_UHD_120_VIDEO
+    dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_UHD120
+    sensor_place: front
+    fps: 120
+    dpu_layer_count: 3
+- id: cam-rec-pip-fhd30
+  severity: light
+  design_conditions:
+    subscenario: FHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_PIP_DUAL_VIDEO_FHD30
+    camera_mode: dual_async
+    resolution: FHD
+    fps: 30
+    dpu_layer_count: 5
+    dpu_composer: DPU_DIRECT
+- id: cam-rec-pip-uhd30
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_VIDEO
+    dvfs_sn: IS_DVFS_SN_PIP_DUAL_VIDEO_UHD30
+    camera_mode: dual_async
+    resolution: UHD
+    fps: 30
+    dpu_layer_count: 5
+    dpu_composer: DPU_DIRECT
+- id: cam-rec-3rdparty-fhd30
+  severity: light
+  design_conditions:
+    subscenario: 3RD_PARTY_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD30
+    sensor_place: rear
+    resolution: FHD
+    fps: 30
+    dpu_layer_count: 3
+- id: cam-rec-3rdparty-binning
+  severity: light
+  design_conditions:
+    subscenario: 3RD_PARTY_BINNING_VIDEO
+    sensor_place: rear
+    resolution: FHD
+    fps: 30
+    sensor_binning: true
+    dpu_layer_count: 3
+- id: cam-rec-3rdparty-hdr10
+  severity: medium
+  design_conditions:
+    subscenario: 3RD_PARTY_HDR10_VIDEO
+    hdr: HDR10
+    dpu_layer_count: 3
+- id: cam-rec-3rdparty-hlg
+  severity: medium
+  design_conditions:
+    subscenario: 3RD_PARTY_HLG_VIDEO
+    hdr: HLG
+    dpu_layer_count: 3
+- id: cam-rec-iq-eval
+  severity: light
+  design_conditions:
+    subscenario: IQ_EVAL_VIDEO
+    dpu_layer_count: 2

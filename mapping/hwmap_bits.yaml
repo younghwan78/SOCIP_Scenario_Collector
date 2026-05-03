@@ -1,0 +1,54 @@
+# DEV_HW enum value = hw_map bit position
+# Source: exynos/external-modules/camera/camera/include/is-hw.h:278
+# Validated against S5E9965 enum ordering (confirmed 2026-05-03)
+#
+# S5E9965 has BYRP0-4(5), RGBP0-3(4), then 11 IPs (MCFP/ORB0-1/DLFE/YUVSC0-3/MLSC0-3)
+# before MTNR — that's why MTNR0 is at bit 39, not 34.
+
+s5e9965:
+  1:  "3AA0"      # DEV_HW_3AA0
+  2:  "3AA1"
+  3:  "3AA2"
+  4:  "3AA3"
+  5:  "ISP0"      # DEV_HW_ISP0
+  6:  "ISP1"
+  7:  "MCSC0"     # DEV_HW_MCSC0  — lme_active basis: MCSC always active in recording
+  8:  "MCSC1"
+  9:  "VRA0"
+  10: "VRA1"
+  11: "GDC"
+  12: "LME0_OLD"  # older SoC position, not used in s5e9965
+  13: "DCP"
+  14: "YPP"       # DEV_HW_YPP (YUVP)
+  15: "SHRP"
+  16: "LME0"      # DEV_HW_LME0 — PRIMARY lme_active bit
+  17: "LME1"      # DEV_HW_LME1
+  18: "BYRP0"     # DEV_HW_BYRP0
+  19: "BYRP1"
+  20: "BYRP2"
+  21: "BYRP3"
+  22: "BYRP4"
+  23: "RGBP0"     # DEV_HW_RGBP0
+  24: "RGBP1"
+  25: "RGBP2"
+  26: "RGBP3"
+  27: "MCFP"      # DEV_HW_MCFP
+  28: "ORB0"
+  29: "ORB1"
+  30: "DLFE"
+  31: "YUVSC0"
+  32: "YUVSC1"
+  33: "YUVSC2"
+  34: "YUVSC3"
+  35: "MLSC0"
+  36: "MLSC1"
+  37: "MLSC2"
+  38: "MLSC3"
+  39: "MTNR0"     # DEV_HW_MTNR0
+  40: "MTNR1"     # DEV_HW_MTNR1
+  41: "MSNR"      # DEV_HW_MSNR
+
+# Key bits for scenario detection:
+# - bit 16 (LME0): lme_active — used in SuperSteady / SWVDIS / UHD60+ scenarios
+# - bit 39 (MTNR0): mtnr0_active — always true in normal recording
+# - bit 41 (MSNR): msnr_active — always true in normal recording

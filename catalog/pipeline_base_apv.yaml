@@ -1,0 +1,47 @@
+nodes:
+- id: sensor_rear
+  ip_ref: ip-sensor-rear-s5e9965
+  role: sensor
+  instance_index: 0
+- id: csis
+  ip_ref: ip-csis-s5e9965
+  role: csis
+  instance_index: 0
+- id: isp
+  ip_ref: ip-isp-s5e9965
+  role: isp
+  instance_index: 0
+- id: lme
+  ip_ref: ip-lme-s5e9965
+  role: lme
+  instance_index: 0
+- id: mcsc
+  ip_ref: ip-mcsc-s5e9965
+  role: mcsc
+  instance_index: 0
+- id: apv_enc
+  ip_ref: ip-apv-s5e9965
+  role: encoder
+  instance_index: 0
+edges:
+- from: sensor_rear
+  to: csis
+  type: OTF
+- from: csis
+  to: isp
+  type: OTF
+- from: isp
+  to: lme
+  type: OTF
+- from: lme
+  to: mcsc
+  type: OTF
+- from: mcsc
+  to: apv_enc
+  type: M2M
+  buffer: MCSC_APV_BUF
+buffers:
+  MCSC_APV_BUF:
+    format: YUV422
+    bitdepth: 10
+    compression: COMP_OFF

@@ -1,0 +1,136 @@
+# IP Check Registry — scenario_collector
+#
+# 각 엔트리는 하나의 IP/서브시스템에 대한 감지 방법을 정의합니다.
+# Python 코드를 수정하지 않고 이 파일만 편집하면 됩니다.
+#
+# source 종류:
+#   dmesg      - dmesg 로그 라인에서 정규식으로 추출
+#   debugfs    - ADB를 통해 파일 경로에서 읽기
+#
+# strategy 종류:
+#   last   - 여러 매치 중 마지막 사용 (시나리오 전환 대응)
+#   first  - 첫 번째 매치 사용
+#   all    - 모든 매치 수집 (list로 반환)
+#
+# manual_fallback.commands: ADB가 없을 때 사용자에게 안내할 셸 명령어
+# manual_fallback.parse_hint: 출력값 해석 방법 설명
+
+checks:
+  dvfs:
+    description: "Pablo IS DVFS 시나리오 감지 (1순위 — 가장 신뢰도 높음)"
+    source: dmesg
+    enabled: true
+    pattern: '\[@\]\[DVFS\].*static scenario\(\d+\)-\[([^\]]+)\]'
+    capture_group: 1
+    capture_field: scenario_nm
+    strategy: last
+    table_lookup: dvfs_table.yaml
+    manual_fallback:
+      commands:
+        - "adb shell dmesg | grep -E '\\[DVFS\\].*static scenario' | tail -5"
+      parse_hint: >
+        출력 예: [@][DVFS] static scenario(39)-[rear_single_video_uhd30_supersteady_]
+        대괄호 안의 문자열(예: rear_single_video_uhd30_supersteady_)을 입력하세요.
+      example: "rear_single_video_uhd30_supersteady_"
+
+  hwmap:
+    description: "Pablo IS HW map 비트마스크 (LME/MTNR/MSNR 활성 확인)"
+    source: dmesg
+    enabled: true
+    pattern: '\[@\]\[\d+:[^\]]+\]\[HW\]apply_setfile: hw_map \((0x[0-9a-fA-F]+)\)'
+    capture_group: 1
+    capture_field: hw_map_hex
+    strategy: last
+    bits_table: hwmap_bits.yaml
+    key_bits:
+      lme_active: 16      # DEV_HW_LME0
+      mtnr0_active: 39    # DEV_HW_MTNR0
+      msnr_active: 41     # DEV_HW_MSNR
+    manual_fallback:
+      commands:
+        - "adb shell dmesg | grep 'apply_setfile: hw_map' | tail -1"
+      parse_hint: >
+        출력 예: [@][0:---][HW]apply_setfile: hw_map (0x28800854082)
+        16진수 값을 입력하면 자동으로 비트 분석됩니다.
+        bit 16 = 0x10000 → LME 활성
+        bit 39 = 0x8000000000 → MTNR0 활성
+      example: "0x28800854082"
+
+  mfc:
+    description: "MFC 인코더 코덱·해상도·fps (QHD/FHD 구분, APV 감지)"
+    source: debugfs
+    enabled: true
+    path: /sys/kernel/debug/mfc/mfc_info
+    pattern: '\[CTX:\d+\]\s+(\w+)\s+\w+,\s+\w+,\s+size:\s+(\d+)x(\d+)@(\d+)fps'
+    capture_fields: [codec, width, height, fps]
+    strategy: first
+    manual_fallback:
+      commands:
+        - "adb shell cat /sys/kernel/debug/mfc/mfc_info"
+      parse_hint: >
+        출력 예: [CTX:0] HEVC Normal, YUV420, size: 3840x2160@30fps
+        codec: HEVC → HEVC_ENC, H264/AVC → H264_ENC, APV → APV
+        해상도: 7680x4320=8K, 3840x2160=UHD, 2560x1440=QHD, 1920x1080=FHD, 1280x720=HD
+      example: "[CTX:0] HEVC Normal, YUV420, size: 3840x2160@30fps"
+
+  mcsc:
+    description: "MCSC 출력 DMA 포트 활성 상태 (preview/video 경로 확인)"
+    source: dmesg
+    enabled: true
+    pattern: '\[@\]\[\d+:[^\]]+\]\[HW:MCSC\d+\]set_wdma_format: output\[(\d+)\]'
+    capture_group: 1
+    capture_field: output_port
+    strategy: all
+    hwfc_pattern: '\[@\]\[\d+:[^\]]+\]\[HW:MCSC\d+\].*hwfc.*(?:enable|on)'
+    manual_fallback:
+      commands:
+        - "adb shell dmesg | grep 'HW:MCSC.*set_wdma_format'"
+        - "adb shell dmesg | grep 'HW:MCSC.*hwfc'"
+      parse_hint: >
+        output[0] = preview 경로 (DPU용)
+        output[1] = video 경로 (GDC → MFC 용)
+        둘 다 보이면 정상 레코딩 상태
+
+  dpu:
+    description: "DPU 디스플레이 컴포저 모드 (DPU_DIRECT vs GPU_FALLBACK)"
+    source: debugfs
+    enabled: true
+    path: /sys/kernel/debug/dri/0/state
+    parse_type: dpu_state
+    manual_fallback:
+      commands:
+        - "adb shell cat /sys/kernel/debug/dri/0/state | grep -c 'plane\\['"
+        - "adb shell cat /sys/kernel/debug/dri/0/state | grep -i 'NV12'"
+      parse_hint: >
+        plane[ 줄 수 > 12 → GPU_FALLBACK
+        NV12 포맷 plane 존재 → DPU_DIRECT (카메라 프리뷰 직접 표시)
+        NV12 없음 → GPU_FALLBACK
+
+  gdc:
+    description: "GDC job 상태 (Geometric Distortion Correction)"
+    source: dmesg
+    enabled: false   # 기본 비활성 — 필요 시 true로 변경
+    pattern: '\[@\]\[pablo-gdc\].*gdc (open|close|finished job)'
+    capture_group: 1
+    capture_field: gdc_state
+    strategy: all
+    manual_fallback:
+      commands:
+        - "adb shell dmesg | grep 'pablo-gdc'"
+      parse_hint: >
+        gdc open → GDC 활성 시작
+        gdc finished job → 처리 완료
+        레코딩 중 반복적으로 나타나야 정상
+
+  # ── 새 IP 추가 예시 (비활성) ─────────────────────────────────────────
+  # npu:
+  #   description: "NPU AI 기능 활성 상태"
+  #   source: dmesg
+  #   enabled: false
+  #   pattern: '\[@\]\[\d+:[^\]]+\]\[NPU\].*run.*task'
+  #   capture_group: 0
+  #   capture_field: npu_task
+  #   strategy: all
+  #   manual_fallback:
+  #     commands:
+  #       - "adb shell dmesg | grep '\\[NPU\\]'"

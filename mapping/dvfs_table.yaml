@@ -1,0 +1,546 @@
+# parse_scenario_nm → design_conditions mapping
+# Source: exynos/external-modules/camera/camera/include/v14_20_0/is-dvfs-config.h
+# 44 recording-related entries (video + SSM)
+#
+# resolution_ambiguous: true means this DVFS SN is shared with QHD variants.
+#   MFC info (/sys/kernel/debug/mfc/mfc_info) required to distinguish QHD vs FHD.
+# lme_active: reflects what the DVFS scenario implies; always verify with hwmap.
+# stabilization values: "SuperSteady" | "SWVDIS" | "OIS" | false
+
+# ─── Rear Single ────────────────────────────────────────────────────────────
+
+rear_single_video_fhd30_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD30
+  sensor_place: rear
+  resolution: FHD
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: true   # QHD@30 shares this SN → check MFC
+
+rear_single_video_fhd30_supersteady_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD30_SUPERSTEADY
+  sensor_place: rear
+  resolution: FHD
+  fps: 30
+  stabilization: SuperSteady
+  lme_active: true
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: true   # QHD SuperSteady also uses this SN
+
+rear_single_video_fhd30_recursive_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD30_RECURSIVE
+  sensor_place: rear
+  resolution: FHD
+  fps: 30
+  stabilization: SWVDIS
+  lme_active: true
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_fhd60_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD60
+  sensor_place: rear
+  resolution: FHD
+  fps: 60
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_fhd60_supersteady_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD60_SUPERSTEADY
+  sensor_place: rear
+  resolution: FHD
+  fps: 60
+  stabilization: SuperSteady
+  lme_active: true
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_fhd120_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD120
+  sensor_place: rear
+  resolution: FHD
+  fps: 120
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_fhd240_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD240
+  sensor_place: rear
+  resolution: FHD
+  fps: 240
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_fhd480_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_FHD480
+  sensor_place: rear
+  resolution: FHD
+  fps: 480
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: true     # 480fps is SSM (Super Slow Motion) category
+  resolution_ambiguous: false
+
+rear_single_video_uhd30_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD30
+  sensor_place: rear
+  resolution: UHD
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_uhd30_supersteady_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD30_SUPERSTEADY
+  sensor_place: rear
+  resolution: UHD
+  fps: 30
+  stabilization: SuperSteady
+  lme_active: true
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_uhd30_recursive_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD30_RECURSIVE
+  sensor_place: rear
+  resolution: UHD
+  fps: 30
+  stabilization: SWVDIS
+  lme_active: true
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_uhd30_hf_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD30_HF
+  sensor_place: rear
+  resolution: UHD
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: [HF]
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_uhd60_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD60
+  sensor_place: rear
+  resolution: UHD
+  fps: 60
+  stabilization: false
+  lme_active: true
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_uhd60_supersteady_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD60_SUPERSTEADY
+  sensor_place: rear
+  resolution: UHD
+  fps: 60
+  stabilization: SuperSteady
+  lme_active: true
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_uhd60_hf_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD60_HF
+  sensor_place: rear
+  resolution: UHD
+  fps: 60
+  stabilization: false
+  lme_active: true
+  camera_mode: null
+  isp_features: [HF]
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_uhd120_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_UHD120
+  sensor_place: rear
+  resolution: UHD
+  fps: 120
+  stabilization: false
+  lme_active: true
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_8k24_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_8K24
+  sensor_place: rear
+  resolution: 8K
+  fps: 24
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_8k24_hf_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_8K24_HF
+  sensor_place: rear
+  resolution: 8K
+  fps: 24
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: [HF]
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_8k30_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_8K30
+  sensor_place: rear
+  resolution: 8K
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_8k30_hf_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_8K30_HF
+  sensor_place: rear
+  resolution: 8K
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: [HF]
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_hd30_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_HD30
+  sensor_place: rear
+  resolution: HD
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_hd120_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_HD120
+  sensor_place: rear
+  resolution: HD
+  fps: 120
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_video_hd240_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_HD240
+  sensor_place: rear
+  resolution: HD
+  fps: 240
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_single_ssm_:
+  dvfs_sn: IS_DVFS_SN_REAR_SINGLE_SSM
+  sensor_place: rear
+  resolution: null      # MFC required to determine (120/240/480fps)
+  fps: null             # MFC required
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: true
+  resolution_ambiguous: false
+
+# ─── Rear Dual (dual_sync: main + tele/ultra-wide) ───────────────────────────
+
+rear_dual_video_fhd30_:
+  dvfs_sn: IS_DVFS_SN_REAR_DUAL_VIDEO_FHD30
+  sensor_place: rear
+  resolution: FHD
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: dual_sync
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_dual_video_uhd30_:
+  dvfs_sn: IS_DVFS_SN_REAR_DUAL_VIDEO_UHD30
+  sensor_place: rear
+  resolution: UHD
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: dual_sync
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_dual_video_fhd60_:
+  dvfs_sn: IS_DVFS_SN_REAR_DUAL_VIDEO_FHD60
+  sensor_place: rear
+  resolution: FHD
+  fps: 60
+  stabilization: false
+  lme_active: false
+  camera_mode: dual_sync
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+rear_dual_video_uhd60_:
+  dvfs_sn: IS_DVFS_SN_REAR_DUAL_VIDEO_UHD60
+  sensor_place: rear
+  resolution: UHD
+  fps: 60
+  stabilization: false
+  lme_active: true
+  camera_mode: dual_sync
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+# ─── Front Single ────────────────────────────────────────────────────────────
+
+front_single_video_hd30_:
+  dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_HD30
+  sensor_place: front
+  resolution: HD
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+front_single_video_hd120_:
+  dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_HD120
+  sensor_place: front
+  resolution: HD
+  fps: 120
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+front_single_video_fhd30_:
+  dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_FHD30
+  sensor_place: front
+  resolution: FHD
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+front_single_video_fhd30_recursive_:
+  dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_FHD30_RECURSIVE
+  sensor_place: front
+  resolution: FHD
+  fps: 30
+  stabilization: SWVDIS
+  lme_active: true
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+front_single_video_fhd60_:
+  dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_FHD60
+  sensor_place: front
+  resolution: FHD
+  fps: 60
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+front_single_video_fhd120_:
+  dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_FHD120
+  sensor_place: front
+  resolution: FHD
+  fps: 120
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+front_single_video_uhd30_:
+  dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_UHD30
+  sensor_place: front
+  resolution: UHD
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+front_single_video_uhd30_recursive_:
+  dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_UHD30_RECURSIVE
+  sensor_place: front
+  resolution: UHD
+  fps: 30
+  stabilization: SWVDIS
+  lme_active: true
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+front_single_video_uhd60_:
+  dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_UHD60
+  sensor_place: front
+  resolution: UHD
+  fps: 60
+  stabilization: false
+  lme_active: true
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+front_single_video_uhd120_:
+  dvfs_sn: IS_DVFS_SN_FRONT_SINGLE_VIDEO_UHD120
+  sensor_place: front
+  resolution: UHD
+  fps: 120
+  stabilization: false
+  lme_active: true
+  camera_mode: null
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+# ─── PiP Dual (dual_async: rear + front simultaneously) ─────────────────────
+
+pip_dual_video_fhd30_:
+  dvfs_sn: IS_DVFS_SN_PIP_DUAL_VIDEO_FHD30
+  sensor_place: rear_and_front
+  resolution: FHD
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: dual_async
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+pip_dual_video_uhd30_:
+  dvfs_sn: IS_DVFS_SN_PIP_DUAL_VIDEO_UHD30
+  sensor_place: rear_and_front
+  resolution: UHD
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: dual_async
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+# ─── Triple (all three rear cameras) ─────────────────────────────────────────
+
+triple_video_fhd30_:
+  dvfs_sn: IS_DVFS_SN_TRIPLE_VIDEO_FHD30
+  sensor_place: rear
+  resolution: FHD
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: triple
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+triple_video_uhd30_:
+  dvfs_sn: IS_DVFS_SN_TRIPLE_VIDEO_UHD30
+  sensor_place: rear
+  resolution: UHD
+  fps: 30
+  stabilization: false
+  lme_active: false
+  camera_mode: triple
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+triple_video_fhd60_:
+  dvfs_sn: IS_DVFS_SN_TRIPLE_VIDEO_FHD60
+  sensor_place: rear
+  resolution: FHD
+  fps: 60
+  stabilization: false
+  lme_active: false
+  camera_mode: triple
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false
+
+triple_video_uhd60_:
+  dvfs_sn: IS_DVFS_SN_TRIPLE_VIDEO_UHD60
+  sensor_place: rear
+  resolution: UHD
+  fps: 60
+  stabilization: false
+  lme_active: true
+  camera_mode: triple
+  isp_features: []
+  is_ssm: false
+  resolution_ambiguous: false

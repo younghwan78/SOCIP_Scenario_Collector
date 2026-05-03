@@ -1,0 +1,104 @@
+- id: cam-rec-apv-uhd30-422-sdr
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_VIDEO
+    sensor_place: rear
+    resolution: UHD
+    fps: 30
+    hdr: SDR
+    apv_chroma_format_idc: 1
+    apv_chroma_format: '4:2:2'
+    apv_band_idc: 0
+    apv_enc_profile: 0
+- id: cam-rec-apv-uhd30-444-sdr
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_VIDEO
+    sensor_place: rear
+    resolution: UHD
+    fps: 30
+    hdr: SDR
+    apv_chroma_format_idc: 2
+    apv_chroma_format: '4:4:4'
+    apv_band_idc: 0
+    apv_enc_profile: 1
+- id: cam-rec-apv-uhd30-422-hdr10
+  severity: heavy
+  design_conditions:
+    subscenario: HDR10_UHD_VIDEO
+    sensor_place: rear
+    resolution: UHD
+    fps: 30
+    hdr: HDR10
+    apv_chroma_format_idc: 1
+    apv_chroma_format: '4:2:2'
+    apv_band_idc: 0
+    apv_hdr10_plus_avail: false
+    note: MaxCLL/MaxFALL 정적 메타데이터
+- id: cam-rec-apv-uhd30-422-hdr10plus
+  severity: heavy
+  design_conditions:
+    subscenario: HDR10_UHD_VIDEO
+    sensor_place: rear
+    resolution: UHD
+    fps: 30
+    hdr: HDR10_PLUS
+    apv_chroma_format_idc: 1
+    apv_chroma_format: '4:2:2'
+    apv_hdr10_plus_avail: true
+    note: 동적 메타데이터 포함 (d_display_info_1.hdr10_plus_avail=1)
+- id: cam-rec-apv-uhd60-422-sdr
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_60FPS_VIDEO
+    sensor_place: rear
+    resolution: UHD
+    fps: 60
+    hdr: SDR
+    apv_chroma_format_idc: 1
+    apv_chroma_format: '4:2:2'
+- id: cam-rec-apv-uhd60-422-hdr10
+  severity: heavy
+  design_conditions:
+    subscenario: HDR10_UHD_60FPS_VIDEO
+    sensor_place: rear
+    resolution: UHD
+    fps: 60
+    hdr: HDR10
+    apv_chroma_format_idc: 1
+    apv_chroma_format: '4:2:2'
+- id: cam-rec-apv-8k24-422-sdr
+  severity: critical
+  design_conditions:
+    subscenario: 8K_30FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_8K24
+    sensor_place: rear
+    resolution: 8K
+    fps: 24
+    hdr: SDR
+    apv_chroma_format_idc: 1
+    apv_chroma_format: '4:2:2'
+- id: cam-rec-apv-8k30-422-sdr
+  severity: critical
+  design_conditions:
+    subscenario: 8K_30FPS_VIDEO
+    dvfs_sn: IS_DVFS_SN_REAR_SINGLE_VIDEO_8K30
+    sensor_place: rear
+    resolution: 8K
+    fps: 30
+    hdr: SDR
+    apv_chroma_format_idc: 1
+    apv_chroma_format: '4:2:2'
+- id: cam-rec-apv-pro-uhd30-444
+  severity: heavy
+  design_conditions:
+    subscenario: UHD_VIDEO
+    sensor_place: rear
+    is_scenario: IS_SCENARIO_PRO_VIDEO
+    resolution: UHD
+    fps: 30
+    hdr: SDR
+    apv_chroma_format_idc: 2
+    apv_chroma_format: '4:4:4'
+    apv_band_idc: 1
+    apv_enc_profile: 1
